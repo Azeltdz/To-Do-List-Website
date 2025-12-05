@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="form-container">
+        <div id="login-section" class="form-section active">
+            <h2>Login</h2>
+            <div class="input-group">
+                <label for="login-email">Email</label>
+                <input type="email" id="login-email" placeholder="Enter your email" required>
+            </div>
+            <div class="input-group">
+                <label for="login-password">Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="login-password" placeholder="Enter your password" required>
+                    <button type="button" class="eye-toggle" data-input="login-password" data-icon="login-eye-icon">
+                        <svg id="login-eye-icon" viewBox="0 0 24 24">
+                            <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div id="login-message" class="message"></div>
+            <button class="primary-btn" id="login-btn">Login</button>
+            <div class="divider">or</div>
+            <button class="secondary-btn" id="show-signup-btn">Create an Account</button>
+        </div>
+        <!-- Sign Up Section -->
+        <div id="signup-section" class="form-section">
+            <h2>Create Account</h2>
+            <div id="signup-message" class="message"></div>
+            <div class="input-group">
+                <label for="signup-email">Email</label>
+                <input type="email" id="signup-email" placeholder="Enter your email" required>
+            </div>
+            <div class="input-group">
+                <label for="signup-password">Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="signup-password" placeholder="Create a password (min 6 characters)" required>
+                    <button type="button" class="eye-toggle" data-input="signup-password" data-icon="signup-eye-icon">
+                        <svg id="signup-eye-icon" viewBox="0 0 24 24">
+                            <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <button class="primary-btn" id="signup-btn">Create Account</button>
+            <div style="text-align: center;">
+                <a class="back-link" id="back-to-login">← Back to Login</a>
+            </div>
+        </div>
+        <div id="welcome-section" class="form-section">
+            <h2>Welcome!</h2>
+            <p style="text-align: center; margin-bottom: 20px; color: white;">
+                You are now logged in as <strong id="user-email"></strong>
+                <br><br>
+                <strong>Please wait...</strong>
+            </p>
+            <button class="primary-btn" id="logout-btn">Logout</button>
+        </div>
+    </div>
+    
+    <script type="module" src="script.js"></script>
+    <script src="create.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+</body>
+</html>
